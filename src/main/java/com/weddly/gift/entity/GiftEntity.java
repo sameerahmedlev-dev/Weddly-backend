@@ -2,6 +2,8 @@ package com.weddly.gift.entity;
 
 import com.weddly.gift.entity.GiftEnums.*;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -53,8 +55,8 @@ public class GiftEntity {
     @Column(name = "product_url", columnDefinition = "TEXT")
     private String productUrl;
 
-    @Convert(converter = StringListConverter.class)
-    @Column(name = "image_urls", columnDefinition = "TEXT", nullable = false)
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(name = "image_urls", nullable = false)
     private List<String> imageUrls = new ArrayList<>();
 
     @Column(name = "quantity_needed", nullable = false)

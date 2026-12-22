@@ -1,16 +1,16 @@
 server:
   port: ${PORT:8080}
 
+
 spring:
-  application:
-    name: weddly-backend
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/weddly}
-    username: ${DB_USERNAME:weddly}
-    password: ${DB_PASSWORD:change_me_in_env}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
     hikari:
-      maximum-pool-size: 20
-      minimum-idle: 5
+      maximum-pool-size: 5
+      minimum-idle: 1
+
   jpa:
     open-in-view: false
     hibernate:
@@ -19,9 +19,11 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+
   flyway:
     enabled: true
     locations: classpath:db/migration
+
 
 weddly:
   jwt:

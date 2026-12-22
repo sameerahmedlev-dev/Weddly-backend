@@ -1,6 +1,10 @@
 package com.weddly.audit;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.TextNode;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -27,8 +31,8 @@ public class AuditLogEntity {
     @Column(name = "entity_id")
     private UUID entityId;
 
-    @Column(columnDefinition = "TEXT")
-    private String details;
+    @JdbcTypeCode(SqlTypes.JSON)
+    private JsonNode details;
 
     @Column(name = "ip_address", length = 64)
     private String ipAddress;
@@ -44,7 +48,7 @@ public class AuditLogEntity {
         this.action = action;
         this.entityType = entityType;
         this.entityId = entityId;
-        this.details = details;
+        this.details = details == null ? null : TextNode.valueOf(details);
     }
 
     public UUID getId() { return id; }
