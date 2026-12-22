@@ -1,0 +1,40 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: weddly-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/weddly}
+    username: ${DB_USERNAME:weddly}
+    password: ${DB_PASSWORD:change_me_in_env}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+weddly:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-this-256-bit-secret-key-for-weddly-2026}
+    access-expiration-ms: ${JWT_ACCESS_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_MS:2592000000}
+  payments:
+    razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:dev-webhook-secret}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:*}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
